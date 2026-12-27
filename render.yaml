@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: connecteur-ovh
+    runtime: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: OVH_ADRESSE
+        sync: false
+      - key: OVH_MOT_DE_PASSE
+        sync: false
+      - key: CODE_ACCES
+        sync: false
+      - key: OVH_SERVEUR
+        sync: false
+      - key: SECRET_JETONS
+        generateValue: true
